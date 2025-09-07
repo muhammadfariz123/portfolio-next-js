@@ -1,11 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
 import Navbar from "../components/Navbar";
 import CircularText from "../../components/CircularText";
 import ElectricBorder from "../../components/ElectricBorder"; // ✅ pastikan path sesuai
 
 export default function GalleryPage() {
+  const { theme } = useTheme();
+
   const images = [
     { src: "/gallery/project1.jpg", title: "Landing Page Modern" },
     { src: "/gallery/project2.jpg", title: "Dashboard Admin" },
@@ -14,6 +17,9 @@ export default function GalleryPage() {
     { src: "/gallery/project5.jpg", title: "Study Tracker" },
     { src: "/gallery/project6.jpg", title: "Portfolio Website" },
   ];
+
+  // ✅ Tentukan warna sesuai tema
+  const borderColor = theme === "dark" ? "#ec4899" : "#06b6d4"; // pink untuk dark, cyan untuk light
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-white to-cyan-50 dark:from-black dark:to-gray-900 transition-colors duration-500 relative">
@@ -61,7 +67,7 @@ export default function GalleryPage() {
               transition={{ delay: i * 0.1, duration: 0.5 }}
             >
               <ElectricBorder
-                color="#7df9ff"
+                color={borderColor} // ✅ warna sesuai tema
                 speed={1}
                 chaos={0.5}
                 thickness={2}

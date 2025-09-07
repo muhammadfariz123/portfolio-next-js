@@ -1,10 +1,21 @@
 .electric-border {
-  --electric-light-color: oklch(from var(--electric-border-color) l c h);
   --eb-border-width: 2px;
   position: relative;
   border-radius: inherit;
   overflow: visible;
   isolation: isolate;
+}
+
+/* ✅ Default (Light Theme) */
+:root {
+  --electric-border-color: #06b6d4; /* cyan-500 */
+  --electric-light-color: #38bdf8;  /* sky-400 */
+}
+
+/* ✅ Dark Theme */
+.dark {
+  --electric-border-color: #ec4899; /* pink-500 */
+  --electric-light-color: #a855f7;  /* purple-500 */
 }
 
 .eb-svg {
@@ -44,26 +55,36 @@
   box-sizing: border-box;
 }
 
+/* ✅ Border utama */
 .eb-stroke {
   border: var(--eb-border-width) solid var(--electric-border-color);
 }
 
+/* ✅ Glow tipis */
 .eb-glow-1 {
-  border: var(--eb-border-width) solid oklch(from var(--electric-border-color) l c h / 0.6);
-  opacity: 0.5;
+  border: var(--eb-border-width)
+    solid oklch(from var(--electric-border-color) l c h / 0.6);
+  opacity: 0.6;
   filter: blur(calc(0.5px + (var(--eb-border-width) * 0.25)));
 }
 
+/* ✅ Glow tebal */
 .eb-glow-2 {
   border: var(--eb-border-width) solid var(--electric-light-color);
-  opacity: 0.5;
+  opacity: 0.6;
   filter: blur(calc(2px + (var(--eb-border-width) * 0.5)));
 }
 
+/* ✅ Background glow */
 .eb-background-glow {
   z-index: -1;
   transform: scale(1.08);
   filter: blur(32px);
-  opacity: 0.3;
-  background: linear-gradient(-30deg, var(--electric-light-color), transparent, var(--electric-border-color));
+  opacity: 0.35;
+  background: linear-gradient(
+    -30deg,
+    var(--electric-light-color),
+    transparent,
+    var(--electric-border-color)
+  );
 }

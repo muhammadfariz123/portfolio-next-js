@@ -64,7 +64,7 @@ export default function Hero() {
     <section
       key={pathname} // ✅ ini bikin re-render setiap ganti halaman
       id="home"
-      className="relative min-h-screen flex items-center px-4 sm:px-6 md:px-12 py-20 pt-28 
+      className="relative min-h-screen flex items-center px-4 sm:px-6 md:px-12 pt-28 
       transition-colors duration-500 animate-fadeIn overflow-hidden 
       bg-white dark:bg-black" // ✅ ikut theme
     >
@@ -97,7 +97,7 @@ export default function Hero() {
         {/* Kolom kiri → Teks */}
         <div className="text-center md:text-left flex-1">
           {/* Badge */}
-          <span className="inline-block px-4 py-1 text-sm bg-gray-200/70 dark:bg-gray-800/70 text-cyan-600 dark:text-cyan-400 rounded-full mb-6 shadow-[0_0_15px_rgba(34,211,238,0.4)]">
+          <span className=" inline-block px-4 py-1 text-sm bg-gray-200/70 dark:bg-gray-800/70 text-cyan-600 dark:text-cyan-400 rounded-full mb-6 shadow-[0_0_15px_rgba(34,211,238,0.4)] cursor-target">
             Portfolio Fariz • Featured Work
           </span>
 
@@ -110,7 +110,7 @@ export default function Hero() {
             onAnimationComplete={handleAnimationComplete}
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight 
              text-gray-900 dark:text-white max-w-2xl 
-             drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] mx-auto md:mx-0"
+             drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] mx-auto md:mx-0 cursor-target"
           />
 
           {/* Tombol */}
@@ -118,7 +118,7 @@ export default function Hero() {
             <a
               href="/CV.pdf"
               download
-              className="px-6 py-3 rounded-lg border border-cyan-500 text-cyan-600 dark:text-cyan-400 font-semibold 
+              className="cursor-target px-6 py-3 rounded-lg border border-cyan-500 text-cyan-600 dark:text-cyan-400 font-semibold 
                 hover:bg-cyan-500 hover:text-white transition shadow-[0_0_15px_rgba(34,211,238,0.5)]"
             >
               Download CV

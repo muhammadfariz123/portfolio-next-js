@@ -1,5 +1,6 @@
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import TargetCursor from "../components/TargetCursor";
 
 export const metadata = {
   title: "Portfolio Fariz",
@@ -18,6 +19,9 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {/* ✅ Cursor global di semua halaman */}
+          <TargetCursor spinDuration={2} hideDefaultCursor={true} />
+
           {children}
         </ThemeProvider>
       </body>
