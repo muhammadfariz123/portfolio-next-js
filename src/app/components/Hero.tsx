@@ -1,16 +1,58 @@
 "use client";
 
-import { useEffect, useState, } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import ProfileCard from "../../components/ProfileCard";
 import BlurText from "../../components/BlurText";
+import RippleGrid from "../../components/RippleGrid";
+
 export default function Hero() {
   const [time, setTime] = useState("");
+  const [location, setLocation] = useState<string | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
-    setTime(new Date().toLocaleTimeString("id-ID"));
+    // Update jam setiap detik
     const interval = setInterval(() => {
-      setTime(new Date().toLocaleTimeString("id-ID"));
+      const now = new Date();
+      setTime(now.toLocaleTimeString("id-ID", { hour12: false }));
     }, 1000);
+
+    // Ambil lokasi pengguna
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const { latitude, longitude } = position.coords;
+
+          try {
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+            );
+            const data = await res.json();
+
+            const city =
+              data.address.city ||
+              data.address.town ||
+              data.address.village ||
+              data.address.county ||
+              null;
+
+            setLocation(city);
+          } catch (error) {
+            console.error("Gagal mendapatkan nama kota:", error);
+            setLocation(null);
+          }
+        },
+        (err) => {
+          console.log("User menolak izin lokasi atau lokasi tidak tersedia", err);
+          setLocation(null);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    } else {
+      setLocation(null);
+    }
+
     return () => clearInterval(interval);
   }, []);
 
@@ -20,50 +62,56 @@ export default function Hero() {
 
   return (
     <section
+      key={pathname} // ✅ ini bikin re-render setiap ganti halaman
       id="home"
-      className="relative min-h-screen flex items-center px-4 sm:px-6 md:px-12 py-20 pt-28
-      bg-[radial-gradient(circle_at_top,_#e0f7ff,_#ffffff)] 
-      dark:bg-[radial-gradient(circle_at_top,_#0a192f,_#000000)]
-      transition-colors duration-500 animate-fadeIn"
+      className="relative min-h-screen flex items-center px-4 sm:px-6 md:px-12 py-20 pt-28 
+      transition-colors duration-500 animate-fadeIn overflow-hidden 
+      bg-white dark:bg-black" // ✅ ikut theme
     >
-      {/* Glow background */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[400px] sm:w-[500px] md:w-[600px] h-[400px] sm:h-[500px] md:h-[600px] bg-cyan-500/20 rounded-full blur-[120px] animate-pulse"></div>
+      {/* Background RippleGrid */}
+      <div className="fixed inset-0 -z-10 pointer-events-none">
+        <RippleGrid
+          enableRainbow={false}
+          gridColor="#22D3EE"
+          rippleIntensity={0.05}
+          gridSize={10}
+          gridThickness={15}
+          mouseInteraction={true}
+          mouseInteractionRadius={1.2}
+          opacity={0.8}
+        />
       </div>
 
       {/* Waktu & Lokasi */}
-      <div className="absolute top-6 left-4 sm:left-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-        Asia/Jakarta
-      </div>
-      <div className="absolute top-6 right-4 sm:right-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+      {location && (
+        <div className="absolute top-6 left-4 sm:left-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300 z-10">
+          {location}
+        </div>
+      )}
+      <div className="absolute top-6 right-4 sm:right-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300 z-10">
         {time}
       </div>
 
-      {/* Grid dua kolom */}
-      <div className="relative grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 lg:gap-20 items-center w-full max-w-6xl mx-auto z-10">
+      {/* Konten utama */}
+      <div className="relative flex flex-col md:flex-row items-center justify-between w-full max-w-6xl mx-auto z-10 gap-12 md:gap-16 lg:gap-20">
         {/* Kolom kiri → Teks */}
-        <div className="text-center md:text-left">
+        <div className="text-center md:text-left flex-1">
           {/* Badge */}
-          <span
-            className="inline-block px-4 py-1 text-sm bg-gray-200/80 dark:bg-gray-800/80 
-            text-cyan-600 dark:text-cyan-400 rounded-full mb-6 
-            shadow-[0_0_15px_rgba(34,211,238,0.4)]"
-          >
+          <span className="inline-block px-4 py-1 text-sm bg-gray-200/70 dark:bg-gray-800/70 text-cyan-600 dark:text-cyan-400 rounded-full mb-6 shadow-[0_0_15px_rgba(34,211,238,0.4)]">
             Portfolio Fariz • Featured Work
           </span>
 
+          {/* Heading */}
           <BlurText
             text="Membangun jembatan antara desain dan kode"
-            delay={300}
+            delay={600}
             animateBy="words"
             direction="top"
+            onAnimationComplete={handleAnimationComplete}
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight 
              text-gray-900 dark:text-white max-w-2xl 
              drop-shadow-[0_0_12px_rgba(34,211,238,0.4)] mx-auto md:mx-0"
           />
-
-          {/* Deskripsi */}
-          
 
           {/* Tombol */}
           <div className="mt-8 sm:mt-10 flex flex-wrap gap-4 justify-center md:justify-start">
@@ -79,7 +127,7 @@ export default function Hero() {
         </div>
 
         {/* Kolom kanan → Profile Card */}
-        <div className="flex justify-center md:justify-end">
+        <div className="flex-1 flex justify-center md:justify-end">
           <ProfileCard
             name="Muhammad Fariz Nur Hidayat"
             title="Front-End Developer"
@@ -90,9 +138,7 @@ export default function Hero() {
             showUserInfo={true}
             enableTilt={true}
             enableMobileTilt={false}
-            onContactClick={() =>
-              alert("Terima kasih sudah menghubungi Fariz!")
-            }
+            onContactClick={() => alert("Terima kasih sudah menghubungi Fariz!")}
           />
         </div>
       </div>

@@ -16,7 +16,6 @@ export default function Navbar() {
   const navItems = [
     { href: "/about", label: "About", icon: <User size={18} /> },
     { href: "/work", label: "Work", icon: <Grid size={18} /> },
-    { href: "/blog", label: "Blog", icon: <BookOpen size={18} /> },
     { href: "/gallery", label: "Gallery", icon: <Image size={18} /> },
   ];
 

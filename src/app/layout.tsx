@@ -13,7 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className="bg-gray-50 dark:bg-black transition-colors duration-500">
+      <body
+        className="bg-gray-50 dark:bg-black transition-colors duration-500"
+        suppressHydrationWarning
+      >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
