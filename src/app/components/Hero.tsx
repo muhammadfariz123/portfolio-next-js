@@ -1,60 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import ProfileCard from "../../components/ProfileCard";
 import BlurText from "../../components/BlurText";
 import RippleGrid from "../../components/RippleGrid";
 
 export default function Hero() {
-  const [time, setTime] = useState("");
-  const [location, setLocation] = useState<string | null>(null);
   const pathname = usePathname();
-
-  useEffect(() => {
-    // Update jam setiap detik
-    const interval = setInterval(() => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString("id-ID", { hour12: false }));
-    }, 1000);
-
-    // Ambil lokasi pengguna
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          const { latitude, longitude } = position.coords;
-
-          try {
-            const res = await fetch(
-              `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-            );
-            const data = await res.json();
-
-            const city =
-              data.address.city ||
-              data.address.town ||
-              data.address.village ||
-              data.address.county ||
-              null;
-
-            setLocation(city);
-          } catch (error) {
-            console.error("Gagal mendapatkan nama kota:", error);
-            setLocation(null);
-          }
-        },
-        (err) => {
-          console.log("User menolak izin lokasi atau lokasi tidak tersedia", err);
-          setLocation(null);
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    } else {
-      setLocation(null);
-    }
-
-    return () => clearInterval(interval);
-  }, []);
 
   const handleAnimationComplete = () => {
     console.log("Animation completed!");
@@ -82,22 +34,12 @@ export default function Hero() {
         />
       </div>
 
-      {/* Waktu & Lokasi */}
-      {location && (
-        <div className="absolute top-6 left-4 sm:left-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300 z-10">
-          {location}
-        </div>
-      )}
-      <div className="absolute top-6 right-4 sm:right-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300 z-10">
-        {time}
-      </div>
-
       {/* Konten utama */}
       <div className="relative flex flex-col md:flex-row items-center justify-between w-full max-w-6xl mx-auto z-10 gap-12 md:gap-16 lg:gap-20">
         {/* Kolom kiri → Teks */}
         <div className="text-center md:text-left flex-1">
           {/* Badge */}
-          <span className=" inline-block px-4 py-1 text-sm bg-gray-200/70 dark:bg-gray-800/70 text-cyan-600 dark:text-cyan-400 rounded-full mb-6 shadow-[0_0_15px_rgba(34,211,238,0.4)] cursor-target">
+          <span className="inline-block px-4 py-1 text-sm bg-gray-200/70 dark:bg-gray-800/70 text-cyan-600 dark:text-cyan-400 rounded-full mb-6 shadow-[0_0_15px_rgba(34,211,238,0.4)] cursor-target">
             Portfolio Fariz • Featured Work
           </span>
 
@@ -119,7 +61,7 @@ export default function Hero() {
               href="/CV.pdf"
               download
               className="cursor-target px-6 py-3 rounded-lg border border-cyan-500 text-cyan-600 dark:text-cyan-400 font-semibold 
-                hover:bg-cyan-500 hover:text-white transition shadow-[0_0_15px_rgba(34,211,238,0.5)]"
+                hover:bg-white hover:text-black transition shadow-[0_0_15px_rgba(34,211,238,0.5)]"
             >
               Download CV
             </a>

@@ -1,6 +1,7 @@
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import TargetCursor from "../components/TargetCursor";
+import GlobalLocationTime from "./components/GlobalLocationTime";
 
 export const metadata = {
   title: "Portfolio Fariz",
@@ -19,8 +20,11 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {/* ✅ Cursor global di semua halaman */}
+          {/* ✅ Cursor global */}
           <TargetCursor spinDuration={2} hideDefaultCursor={true} />
+
+          {/* ✅ Lokasi & waktu global */}
+          <GlobalLocationTime />
 
           {children}
         </ThemeProvider>
